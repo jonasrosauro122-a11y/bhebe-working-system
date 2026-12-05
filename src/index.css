@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-[#8CC63F] text-slate-900 dark:bg-[#2E4405] dark:text-olive-50;
+    font-feature-settings: 'cv11', 'ss01';
+    transition: color 0.3s ease, background-color 0.3s ease;
+  }
+  h1, h2, h3 {
+    font-family: 'Lora', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(140, 198, 63, 0.5) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(140, 198, 63, 0.5);
+    border-radius: 9999px;
+  }
+  .dark *::-webkit-scrollbar-thumb {
+    background-color: rgba(164, 210, 51, 0.45);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(224, 71, 154, 0.8);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-medium
+           transition-all duration-150 focus:outline-none focus-visible:ring-2
+           focus-visible:ring-offset-2 focus-visible:ring-olive-400
+           focus-visible:ring-offset-[#8CC63F] dark:focus-visible:ring-offset-[#2E4405]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-[#E0479A] to-[#F06FA8] text-white
+           hover:from-[#C2185B] hover:to-[#E0479A] active:scale-[0.98]
+           shadow-sm shadow-[#E0479A]/30;
+  }
+  .btn-ghost {
+    @apply btn text-olive-800 hover:bg-olive-200/60
+           dark:text-olive-100/80 dark:hover:bg-olive-500/15;
+  }
+  .btn-danger {
+    @apply btn bg-red-50 text-red-600 hover:bg-red-100
+           dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20;
+  }
+  .input {
+    @apply w-full rounded-xl border border-olive-200/80 bg-white/90 px-3.5 py-2.5 text-sm
+           text-slate-900 placeholder-slate-400 transition-colors
+           focus:border-[#8CC63F] focus:outline-none focus:ring-2 focus:ring-[#8CC63F]/25
+           dark:border-olive-400/25 dark:bg-olive-800/85 dark:text-olive-50
+           dark:placeholder-olive-200/40 dark:focus:border-olive-400;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide
+           text-olive-700/70 dark:text-olive-200/60;
+  }
+  .card {
+    @apply rounded-2xl border border-olive-200/70 bg-white/90 shadow-sm
+           dark:border-olive-400/20 dark:bg-olive-800/90;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+}
+
+.animate-in {
+  animation: slideUp 0.25s ease-out;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
